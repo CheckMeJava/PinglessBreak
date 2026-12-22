@@ -1,0 +1,29 @@
+name: PinglessBreak
+version: '${project.version}'
+main: dev.pinglesscracks.PinglessCracksPlugin
+api-version: '1.17'
+folia-supported: true
+author: Minipech
+description: Persistent block cracks, resumeable mining progress, and optional client-side instanced blocks.
+softdepend:
+  - packetevents
+
+commands:
+  pingless:
+    description: Manage PinglessBreak settings and active block cracks.
+    usage: /<command> <reload|clear|stats|toggle|help>
+    aliases: [pb, pinglessbreak]
+
+permissions:
+  pingless.use:
+    description: Allows persistent block cracks and resumeable mining for the player.
+    default: true
+  pingless.toggle:
+    description: Allows toggling personal persistent cracks with /pingless toggle.
+    default: true
+  pingless.bypass:
+    description: Disables PinglessCracks behavior for this player.
+    default: false
+  pingless.admin:
+    description: Grants access to reload, clear, and stats commands.
+    default: op

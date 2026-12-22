@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "pack_format": 46,
+    "supported_formats": {
+      "min_inclusive": 46,
+      "max_inclusive": 64
+    },
+    "description": "PinglessBreak vanilla destroy_stage overlays for item_display"
+  }
+}

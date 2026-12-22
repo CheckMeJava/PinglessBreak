@@ -1,0 +1,6 @@
+tellraw @s ["",{"text":"--- PinglessBreak Datapack ---","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"/function pingless_cracks:spawn_node","color":"white"},{"text":" - Wrap block at pos into a persistent-crack ore node","color":"gray"}]
+tellraw @s ["",{"text":"/function pingless_cracks:crack_at {stage:5}","color":"white"},{"text":" - Place a persistent crack overlay (0-9)","color":"gray"}]
+tellraw @s ["",{"text":"/function pingless_cracks:clear_all","color":"white"},{"text":" - Remove all active crack overlays","color":"gray"}]
+tellraw @s ["",{"text":"Config scoreboards (pingless.cfg):","color":"yellow"}]
+tellraw @s ["",{"text":"  #duration_ticks (60=3s), #decay_mode (0=HOLD,1=FADE), #decay_delay (20=1s), #max_blocks (8), #hits_to_break (5)","color":"gray"}]

@@ -1,0 +1,168 @@
+# ==============================================================================
+#  PinglessBreak Configuration
+#  Persistent block cracks, resumeable mining progress, and client-side ores.
+#  Supports Paper, Purpur, Pufferfish, Folia (1.17+) and Spigot (1.16.5+ w/ PacketEvents).
+# ==============================================================================
+
+mining:
+  # Operating mode:
+  #   VISUAL   - Keeps native client-side mining completely untouched (zero anticheat
+  #              risk). Tracks progress while digging and freezes/fades the crack
+  #              overlay when the player stops or turns away.
+  #   PROGRESS - Hypixel SkyBlock-style persistent mining. Progress is saved on the
+  #              server so players can look away and resume breaking the same block
+  #              before the cracks expire. Uses block_break_speed (1.20.5+) or
+  #              temporary Mining Fatigue (older versions) only while mining a
+  #              tracked block.
+  mode: PROGRESS
+
+  # Extra ticks to keep mining active if the client momentarily sends a stop/abort
+  # packet due to jitter or high ping before resuming.
+  progress-grace-ticks: 2
+
+  # Delay in ticks before the next block can be broken in PROGRESS mode.
+  # Set to 0 for snappy pingless-style transitions (vanilla uses ~5 ticks).
+  break-cooldown-ticks: 0
+
+  # Maximum reach tolerance added on top of vanilla interaction range for server
+  # validation in PROGRESS mode (helps prevent Reach exploits).
+  reach-tolerance: 1.0
+
+  # If true, blocks that break instantly (e.g., grass, flowers, Instamine) will not
+  # leave ghost cracks behind.
+  ignore-instant-break: true
+
+  # Spawn vanilla-style block chip particles on the mined block face in PROGRESS mode
+  # (useful because block_break_speed = 0 suppresses client-side mining particles).
+  show-mining-particles: true
+
+  # Optionally play vanilla block-hit sounds every 4 ticks in PROGRESS mode.
+  # Leave false if your client already plays hit sounds normally.
+  play-hit-sound: false
+
+  # Optional per-block custom break times in SECONDS (at base hand/tool speed
+  # adjusted by tool tier, Efficiency, Haste, etc., when used in PROGRESS mode,
+  # or exact break duration when use-tool-speed is false).
+  # Example:
+  #   DEEPSLATE_DIAMOND_ORE: 4.5
+  #   OBSIDIAN: 12.0
+  custom-hardness:
+    enabled: false
+    use-tool-speed: true
+    blocks:
+      DIAMOND_ORE: 3.5
+      DEEPSLATE_DIAMOND_ORE: 5.0
+
+cracks:
+  # How long (in seconds) cracks remain after the player stops mining the block.
+  duration: 3.0
+
+  # How cracks disappear when not being mined:
+  #   HOLD - Stay at the exact crack stage and vanish abruptly after `duration`.
+  #   FADE - Hold for `decay-delay`, then smoothly decay to 0 over the rest of `duration`.
+  decay-mode: FADE
+
+  # Seconds to hold at peak stage before fading begins (only used when decay-mode is FADE).
+  decay-delay: 1.0
+
+  # How often (in ticks) active crack packets are refreshed to nearby/owner clients
+  # so they stay visible without flicker. (10 ticks = 0.5 seconds)
+  refresh-interval-ticks: 10
+
+  # Maximum simultaneously cracked blocks remembered per player.
+  # When exceeded, the oldest untouched block crack is cleared automatically.
+  max-blocks-per-player: 8
+
+  # Global cap across the entire server.
+  # When exceeded, the oldest untouched block crack is cleared automatically.
+  max-blocks-global: 512
+
+  # Who can see and interact with cracks:
+  #   PRIVATE - Only the player who mined the block sees the cracks.
+  #   PUBLIC  - All nearby players see the cracks (personal progress in PROGRESS mode).
+  #   SHARED  - All nearby players see the cracks AND share mining progress (PROGRESS mode).
+  visibility: PRIVATE
+
+  # Maximum distance (in blocks) to send crack packets in PUBLIC / SHARED mode.
+  view-distance: 32
+
+client-side-break:
+  # Per-player (instanced) breaking for tracked blocks in PROGRESS mode!
+  # When a player finishes breaking a tracked block, the real world block stays
+  # intact for everyone else while turning into `replacement-block` only for that
+  # player for `respawn-seconds`.
+  enabled: false
+
+  # Block material shown client-side while the ore is on cooldown for that player.
+  # Examples: BEDROCK, COBBLESTONE, STONE, AIR
+  replacement-block: BEDROCK
+
+  # Seconds before the block visually restores for the player.
+  respawn-seconds: 10.0
+
+  # Place mined drops directly into the player's inventory (falls to ground if full).
+  auto-pickup: true
+
+  # Damage the player's held tool normally (respects Unbreaking).
+  damage-tool: true
+
+  # Award vanilla block XP orbs when breaking an instanced block.
+  award-xp: true
+
+  # Play block break sound and particles to the miner.
+  play-effects: true
+
+  # Play a subtle sound when the instanced block visually respawns.
+  play-respawn-sound: false
+
+worlds:
+  # ALL, WHITELIST, or BLACKLIST
+  mode: ALL
+  list:
+    - world
+    - world_nether
+    - world_the_end
+
+blocks:
+  # ALL       - Applies to every mineable block (except unbreakable blocks like Bedrock).
+  # WHITELIST - Applies only to blocks listed below.
+  # BLACKLIST - Applies to every block except those listed below.
+  mode: WHITELIST
+
+  # Supports exact Bukkit Material names AND built-in group tags:
+  #   #ORES       - All overworld, deepslate, and nether ores + ancient debris
+  #   #LOGS       - All log / stem / hyphae variants
+  #   #STONE      - Stone, deepslate, cobblestone, and variants
+  #   #DEEPSLATE  - Deepslate and cobbled deepslate variants
+  list:
+    - '#ORES'
+    # You can also add individual materials:
+    # - OBSIDIAN
+    # - CRYING_OBSIDIAN
+    # - AMETHYST_CLUSTER
+
+limits:
+  # Gamemodes ignored by PinglessBreak.
+  ignored-gamemodes:
+    - CREATIVE
+    - SPECTATOR
+
+  # Require the `pingless.use` permission (default: true).
+  require-permission: true
+
+  # Clear a player's active cracks and instanced blocks when they disconnect.
+  reset-on-quit: true
+
+  # Clear cracks in a chunk when it unloads to prevent stale memory entries.
+  reset-on-chunk-unload: true
+
+  # Clear cracks when the block changes (broken by explosion, piston, player, etc.).
+  reset-on-block-change: true
+
+  # Respect other plugins (WorldGuard, GriefPrevention, Towny, etc.) cancelling events.
+  respect-cancelled-events: true
+
+# Optional PacketEvents integration (automatically used when PacketEvents is installed).
+# Enables multi-block cracks on Spigot and lower-latency digging packet tracking.
+hooks:
+  use-packetevents: true

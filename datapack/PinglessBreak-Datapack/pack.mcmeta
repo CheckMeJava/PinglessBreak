@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "pack_format": 61,
+    "supported_formats": {
+      "min_inclusive": 61,
+      "max_inclusive": 81
+    },
+    "description": "PinglessBreak Datapack - Persistent cracks for tagged ore nodes & map triggers"
+  }
+}

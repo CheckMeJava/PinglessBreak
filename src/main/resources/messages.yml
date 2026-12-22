@@ -1,0 +1,29 @@
+prefix: "&8[&bPinglessBreak&8] &r"
+
+no-permission: "&cYou do not have permission to use this command."
+player-only: "&cOnly players can use this command."
+reloaded: "&aConfiguration reloaded. &7(Mode: &f{mode}&7, Backend: &f{backend}&7)"
+cleared-all: "&aCleared &f{count} &aactive crack(s) and &f{instanced} &ainstanced block(s)."
+cleared-player: "&aCleared &f{count} &aactive crack(s) for &f{player}&a."
+player-not-found: "&cPlayer &f{player} &cwas not found."
+toggled-on: "&aPersistent cracks &2enabled &afor you."
+toggled-off: "&ePersistent cracks &cdisabled &efor you."
+
+stats:
+  - "&8&m----------------------------------------"
+  - "&b&lPinglessBreak &7v{version}"
+  - "&7Backend: &f{backend} &8| &7Multi-block: &f{multiblock}"
+  - "&7Mode: &f{mode} &8| &7Visibility: &f{visibility}"
+  - "&7Decay: &f{decay_mode} &8(&f{duration}s&8) &8| &7Max/player: &f{max_player}"
+  - "&7Active cracks: &f{active_cracks} &8/ &f{max_global}"
+  - "&7Instanced blocks: &f{instanced_blocks}"
+  - "&8&m----------------------------------------"
+
+help:
+  - "&8&m----------------------------------------"
+  - "&b&lPinglessBreak &7Commands"
+  - "&b/pingless toggle &7- Toggle personal persistent cracks"
+  - "&b/pingless stats &7- Show runtime stats and backend info"
+  - "&b/pingless clear [player|all] &7- Clear active block cracks"
+  - "&b/pingless reload &7- Reload config and messages"
+  - "&8&m----------------------------------------"
